@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Trueke</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg-dark: #0f2a32;
+      --accent: #f58220;
+      --accent-soft: #ffe1c2;
+      --text-main: #0f2a32;
+      --text-light: #f8f8f8;
+      --card-bg: #ffffff;
+      --border-soft: #e3e7ec;
+      --radius-xl: 22px;
+      --warning: #f5c84b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    }
+
+    body {
+      background: var(--bg-dark);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: var(--text-main);
+    }
+
+    .app-shell {
+      background: #07171f;
+      padding: 16px;
+      border-radius: 32px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .phone-frame {
+      background: #0f2a32;
+      border-radius: 30px;
+      padding: 10px;
+      border: 1px solid #1f3b4b;
+    }
+
+    .phone-inner {
+      background: #f5f7fa;
+      border-radius: 26px;
+      height: 680px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header.app-header {
+      padding: 14px 18px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      background: linear-gradient(135deg, #0f2a32, #132f3c);
+      color: var(--text-light);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #ffb46a, #f58220);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .logo-text {
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    main {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      padding: 18px;
+      overflow-y: auto;
+      background: #f5f7fa;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(12px);
+      transition: opacity 0.18s ease-out, transform 0.18s ease-out;
+    }
+
+    .screen.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+
+    .screen-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #122636;
+    }
+
+    .screen-subtitle {
+      font-size: 13px;
+      color: #627385;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-xl);
+      padding: 18px 16px;
+      box-shadow: 0 12px 26px rgba(15, 42, 50, 0.08);
+      border: 1px solid var(--border-soft);
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ffe5cc;
+      color: #8d4b16;
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .big-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #0f2a32;
+    }
+
+    .big-subtitle {
+      font-size: 13px;
+      color: #5c6c7b;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 10px 16px;
+      border: none;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.09s ease-out, box-shadow 0.09s ease-out,
+        background 0.09s;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(245, 130, 32, 0.55);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+      box-shadow: 0 4px 8px rgba(245, 130, 32, 0.4);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: #0f2a32;
+      border: 1px solid #d1d9e2;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .btn-secondary {
+      background: #0f2a32;
+      color: #fff;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: none;
+      color: #627385;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .btn-google {
+      background: #ffffff;
+      color: #1f2933;
+      border: 1px solid #d7dde5;
+    }
+
+    .btn-google span {
+      font-size: 16px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    label {
+      font-size: 12px;
+      color: #5b6b7a;
+      margin-bottom: 3px;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid #ccd4df;
+      padding: 10px 11px;
+      font-size: 13px;
+      outline: none;
+      background: #ffffff;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(245, 130, 32, 0.2);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: #9ba6b5;
+      margin-top: 3px;
+    }
+
+    .rating-note {
+      font-size: 12px;
+      color: #6b7a8a;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    /* Bottom nav */
+
+    .bottom-nav {
+      display: flex;
+      border-top: 1px solid #dde3ee;
+      background: #ffffff;
+      padding: 6px 10px;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      flex: 1;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      font-size: 10px;
+      color: #808da0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 4px 0 3px;
+      gap: 2px;
+      cursor: pointer;
+    }
+
+    .nav-btn span.icon {
+      font-size: 16px;
+    }
+
+    .nav-btn.active {
+      background: #fef3e6;
+      color: #c86a15;
+      font-weight: 600;
+    }
+
+    /* Chat */
+
+    .chat-bubble {
+      max-width: 76%;
+      padding: 9px 12px;
+      border-radius: 14px;
+      font-size: 12px;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .chat-left {
+      background: #ffffff;
+      color: #263645;
+      border-bottom-left-radius: 4px;
+    }
+
+    .chat-right {
+      background: var(--accent);
+      color: #fffaf5;
+      border-bottom-right-radius: 4px;
+      margin-left: auto;
+    }
+
+    .chat-meta {
+      font-size: 10px;
+      color: #9ba7b5;
+      margin-bottom: 8px;
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chat-input-row input {
+      flex: 1;
+      border-radius: 999px;
+      font-size: 12px;
+      padding-inline: 12px;
+    }
+
+    /* Rating */
+
+    .stars {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin: 14px 0;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .star {
+      color: #d2dae5;
+      transition: color 0.08s ease-out, transform 0.08s ease-out;
+    }
+
+    .star.selected {
+      color: #ffc64a;
+      transform: translateY(-1px);
+    }
+
+    /* SEARCH / MARKETPLACE STYLE */
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .search-input-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border-radius: 999px;
+      border: 1px solid #d3dde7;
+      padding: 6px 10px;
+    }
+
+    .search-input-wrap input {
+      border: none;
+      padding: 4px 0;
+      font-size: 13px;
+      background: transparent;
+    }
+
+    .search-input-wrap input:focus {
+      box-shadow: none;
+    }
+
+    .search-icon {
+      font-size: 14px;
+      color: #7c8a9a;
+    }
+
+    .search-filter-btn {
+      border-radius: 999px;
+      border: none;
+      background: #ffffff;
+      padding: 7px 10px;
+      font-size: 11px;
+      color: #4b5a6c;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(15, 42, 50, 0.08);
+    }
+
+    .search-filter-btn span.icon {
+      font-size: 14px;
+    }
+
+    .marketplace-section-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #7b8897;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .marketplace-results {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .market-card {
+      display: flex;
+      gap: 10px;
+      border-radius: 16px;
+      background: #ffffff;
+      padding: 8px;
+      border: 1px solid #e1e6f0;
+      box-shadow: 0 4px 10px rgba(15, 42, 50, 0.06);
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.08s ease-out, box-shadow 0.08s ease-out;
+    }
+
+    .market-card:active {
+      transform: translateY(1px) scale(0.99);
+      box-shadow: 0 2px 5px rgba(15, 42, 50, 0.15);
+    }
+
+    .market-img {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 30% 20%, #ffffff, #dde6f7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+
+    .market-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .market-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1f2933;
+    }
+
+    .market-meta {
+      font-size: 11px;
+      color: #7b8897;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .market-tag-row {
+      margin-top: 2px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .pill {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid #d3dde7;
+      font-size: 11px;
+      color: #5b6b7a;
+      background: #ffffff;
+    }
+
+    .pill.small {
+      font-size: 10px;
+      padding: 3px 7px;
+    }
+
+    .market-empty {
+      font-size: 11px;
+      color: #9aa6b6;
+      padding: 6px 2px 0;
+    }
+
+    .divider-text {
+      font-size: 11px;
+      color: #9ba6b5;
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    /* DELIVERY OPTIONS (Chat) */
+    .delivery-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .delivery-pill {
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid #d3dde7;
+      font-size: 11px;
+      cursor: pointer;
+      background: #ffffff;
+      color: #4b5a6c;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .delivery-pill.selected {
+      border-color: var(--accent);
+      background: #fff4e7;
+      color: #b75e14;
+      box-shadow: 0 2px 6px rgba(245, 130, 32, 0.35);
+    }
+
+    /* Pending verification */
+    .pending-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #fff7dd;
+      color: #946100;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .pending-circle {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--warning);
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 8px;
+      }
+
+      .app-shell {
+        padding: 8px;
+        border-radius: 26px;
+      }
+
+      .phone-inner {
+        height: 640px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="phone-frame">
+      <div class="phone-inner">
+        <header class="app-header">
+          <div class="logo">
+            <div class="logo-icon">T</div>
+            <div class="logo-text">TRUEKE</div>
+          </div>
+        </header>
+
+        <main>
+          <!-- Pantalla 1: Bienvenida -->
+          <section id="screen-welcome" class="screen active">
+            <div class="card center">
+              <div class="badge">Lo que no usas, es lo que otro busca</div>
+              <h1 class="big-title">Transforma lo que ya no usas</h1>
+              <p class="big-subtitle">
+                Intercambia tus objetos por lo que realmente necesitas, sin
+                gastar dinero. Trueke convierte tu casa en una oportunidad.
+              </p>
+
+              <button
+                class="btn btn-primary btn-full"
+                onclick="goToScreen('screen-register')"
+              >
+                Comenzar
+              </button>
+
+              <button
+                class="btn btn-google btn-full"
+                style="margin-top: 8px"
+                onclick="goToScreen('screen-register')"
+              >
+                <span>G</span>&nbsp; Continuar con Google
+              </button>
+
+              <button
+                class="btn-ghost"
+                style="margin-top: 10px"
+                onclick="goToScreen('screen-explore')"
+              >
+                Ver el marketplace
+              </button>
+
+              <p class="hint" style="margin-top: 10px">
+                “Lo que para ti ya no tiene valor, puede ser exactamente lo que
+                otra persona está buscando.”
+              </p>
+            </div>
+          </section>
+
+          <!-- Pantalla 2: Registro -->
+          <section id="screen-register" class="screen">
+            <h2 class="screen-title">Crea tu cuenta</h2>
+            <p class="screen-subtitle">
+              Regístrate en segundos para empezar a publicar e intercambiar.
+            </p>
+
+            <div class="card">
+              <div class="field-group">
+                <div>
+                  <label>Nombre y apellido</label>
+                  <input type="text" placeholder="Ej. Ana Torres" />
+                </div>
+                <div>
+                  <label>Correo electrónico</label>
+                  <input
+                    type="email"
+                    placeholder="tucorreo@ejemplo.com"
+                    autocomplete="email"
+                  />
+                </div>
+                <div>
+                  <label>Contraseña</label>
+                  <input type="password" placeholder="Mínimo 8 caracteres" />
+                  <p class="hint">Usa una contraseña que recuerdes fácilmente.</p>
+                </div>
+              </div>
+
+              <button
+                class="btn btn-primary btn-full"
+                style="margin-top: 14px"
+                onclick="goToScreen('screen-publish')"
+              >
+                Registrarme
+              </button>
+
+              <button
+                class="btn btn-outline btn-full"
+                style="margin-top: 8px"
+                onclick="goToScreen('screen-publish')"
+              >
+                Ya tengo cuenta
+              </button>
+            </div>
+          </section>
+
+          <!-- Pantalla 3: Publicar artículo -->
+          <section id="screen-publish" class="screen">
+            <h2 class="screen-title">Publicar artículo</h2>
+            <p class="screen-subtitle">
+              Sube fotos, describe tu objeto y deja que Trueke sugiera su valor.
+            </p>
+
+            <div class="card">
+              <!-- Área de fotos que abre galería -->
+              <div
+                style="
+                  border-radius: 16px;
+                  border: 1px dashed #c6d0df;
+                  padding: 16px;
+                  text-align: center;
+                  background: #f8fafc;
+                  margin-bottom: 12px;
+                  font-size: 12px;
+                  color: #6b7a88;
+                  cursor: pointer;
+                "
+                onclick="document.getElementById('file-input').click()"
+              >
+                📷 Sube hasta 5 fotos de tu objeto
+                <br />
+                <span class="hint">Toca para abrir la galería</span>
+              </div>
+              <input
+                id="file-input"
+                type="file"
+                accept="image/*"
+                multiple
+                style="display: none;"
+              />
+
+              <div class="field-group">
+                <div>
+                  <label>Título del artículo</label>
+                  <input type="text" placeholder="Ej. Mochila universitaria gris" />
+                </div>
+                <div>
+                  <label>Descripción</label>
+                  <textarea
+                    placeholder="Marca, estado, tiempo de uso, detalles relevantes..."
+                  ></textarea>
+                </div>
+                <div>
+                  <label>Categoría</label>
+                  <select>
+                    <option>Selecciona una categoría</option>
+                    <option>Tecnología</option>
+                    <option>Hogar</option>
+                    <option>Ropa y accesorios</option>
+                    <option>Deportes y hobbies</option>
+                    <option>Otros</option>
+                  </select>
+                </div>
+                <div>
+                  <label>Valor Trueke sugerido (VT)</label>
+                  <input
+                    id="input-vt"
+                    type="number"
+                    min="1"
+                    placeholder="Ej. 80"
+                  />
+                  <p class="hint">
+                    El AVS (algoritmo de valoración) puede sugerir un valor en VT según
+                    su estado y categoría.
+                  </p>
+                </div>
+                <div>
+                  <label>¿Qué buscas a cambio?</label>
+                  <input
+                    type="text"
+                    placeholder="Ej. Audífonos, libros de economía, silla de escritorio"
+                  />
+                </div>
+              </div>
+
+              <button
+                class="btn btn-primary btn-full"
+                style="margin-top: 14px"
+                onclick="goToScreen('screen-pending')"
+              >
+                Publicar Trueke
+              </button>
+            </div>
+          </section>
+
+          <!-- Pantalla 3.5: Pendiente de verificación -->
+          <section id="screen-pending" class="screen">
+            <h2 class="screen-title">Estado de tu publicación</h2>
+            <p class="screen-subtitle">
+              Revisamos que todo cumpla las normas de la comunidad antes de mostrarlo.
+            </p>
+
+            <div class="card center">
+              <div class="pending-status">
+                <span class="pending-circle"></span>
+                <span>Pendiente de verificación o revisión</span>
+              </div>
+
+              <p style="font-size: 13px; margin-top: 14px; color: #5c6c7b;">
+                Tu artículo se encuentra en cola de revisión. Esto nos ayuda a mantener
+                intercambios seguros y evitar publicaciones inapropiadas.
+              </p>
+
+              <button
+                class="btn btn-primary btn-full"
+                style="margin-top: 16px"
+                onclick="goToScreen('screen-explore')"
+              >
+                Volver al Marketplace
+              </button>
+            </div>
+          </section>
+
+          <!-- Pantalla 4: Explorar (solo marketplace) -->
+          <section id="screen-explore" class="screen">
+            <h2 class="screen-title">Explorar en Trueke</h2>
+            <p class="screen-subtitle">
+              Busca como en Facebook Marketplace y descubre objetos cerca de ti en Lima.
+            </p>
+
+            <!-- Buscador estilo Facebook Marketplace -->
+            <div class="search-bar">
+              <div class="search-input-wrap">
+                <span class="search-icon">🔍</span>
+                <input
+                  id="search-input"
+                  type="text"
+                  placeholder="Buscar en Trueke (zapatillas, mochilas, audífonos...)"
+                  oninput="filterMarketplace()"
+                />
+              </div>
+              <button class="search-filter-btn" onclick="alert('En esta demo el botón de filtros es solo visual.')">
+                <span class="icon">⚙️</span>
+                Filtros
+              </button>
+            </div>
+
+            <!-- Resultados tipo marketplace -->
+            <div class="marketplace-section-title">Resultados en Lima</div>
+            <div class="marketplace-results" id="marketplace-results"></div>
+            <div class="market-empty" id="marketplace-empty" style="display:none;">
+              No se encontraron resultados para tu búsqueda. Prueba con otra palabra (ej. “zapatillas”, “mochila”, “mouse gamer”).
+            </div>
+
+            <p class="divider-text">
+              Desliza hacia abajo para ver más productos. El listado se recarga automáticamente.
+            </p>
+          </section>
+
+          <!-- Pantalla 5: Chat -->
+          <section id="screen-chat" class="screen">
+            <h2 class="screen-title">Chat del Trueke</h2>
+            <p class="screen-subtitle" id="chat-subtitle">
+              Coordina el lugar, fecha y detalles del intercambio.
+            </p>
+
+            <div class="card">
+              <p class="chat-meta" id="chat-meta">
+                Producto · VT · Distrito de Lima
+              </p>
+
+              <!-- Método de entrega -->
+              <p class="hint" style="margin-bottom: 6px; text-align:left;">
+                Elige cómo quieren hacer el envío o entrega:
+              </p>
+              <div class="delivery-options" id="delivery-options">
+                <div class="delivery-pill selected" data-method="presencial">
+                  📍 <span>Encuentro en persona</span>
+                </div>
+                <div class="delivery-pill" data-method="indrive">
+                  🚗 <span>Envío por InDrive</span>
+                </div>
+                <div class="delivery-pill" data-method="rappi">
+                  🛵 <span>Envío por Rappi</span>
+                </div>
+              </div>
+
+              <div class="chat-bubble chat-left" id="chat-bubble-1">
+                Hola, vi tu publicación. ¿Sigue disponible?
+              </div>
+              <div class="chat-bubble chat-right" id="chat-bubble-2">
+                ¡Hola! Sí, sigue disponible. ¿En qué distrito estás?
+              </div>
+
+              <p class="hint" style="margin-top: 4px">
+                Recuerda siempre encontrarte en un lugar público y seguro, o usar un
+                servicio de envío confiable como InDrive o Rappi.
+              </p>
+
+              <div class="chat-input-row">
+                <input type="text" placeholder="Escribe un mensaje..." />
+                <button class="btn btn-secondary" onclick="goToScreen('screen-rating')">
+                  ↑
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Pantalla 6: Calificación -->
+          <section id="screen-rating" class="screen">
+            <h2 class="screen-title">Calificar intercambio</h2>
+            <p class="screen-subtitle">
+              Tu opinión ayuda a construir una comunidad segura y confiable.
+            </p>
+
+            <div class="card center">
+              <p style="font-size: 13px; margin-bottom: 4px">
+                ¿Cómo fue tu trueque?
+              </p>
+              <p class="rating-note">
+                Valora puntualidad, estado del producto y comunicación.
+              </p>
+
+              <div class="stars" id="stars">
+                <span class="star" data-value="1">★</span>
+                <span class="star" data-value="2">★</span>
+                <span class="star" data-value="3">★</span>
+                <span class="star" data-value="4">★</span>
+                <span class="star" data-value="5">★</span>
+              </div>
+
+              <textarea
+                placeholder="Deja un comentario público..."
+                style="margin-top: 4px"
+              ></textarea>
+
+              <button
+                class="btn btn-primary btn-full"
+                style="margin-top: 12px"
+                onclick="goToScreen('screen-welcome')"
+              >
+                Confirmar calificación
+              </button>
+            </div>
+          </section>
+        </main>
+
+        <nav class="bottom-nav">
+          <button
+            class="nav-btn active"
+            data-target="screen-welcome"
+            onclick="goToScreenFromNav(this)"
+          >
+            <span class="icon">🏠</span>
+            Inicio
+          </button>
+          <button
+            class="nav-btn"
+            data-target="screen-publish"
+            onclick="goToScreenFromNav(this)"
+          >
+            <span class="icon">⬆️</span>
+            Publicar
+          </button>
+          <button
+            class="nav-btn"
+            data-target="screen-explore"
+            onclick="goToScreenFromNav(this)"
+          >
+            <span class="icon">🛒</span>
+            Explorar
+          </button>
+          <button
+            class="nav-btn"
+            data-target="screen-chat"
+            onclick="goToScreenFromNav(this)"
+          >
+            <span class="icon">💬</span>
+            Chats
+          </button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const screens = document.querySelectorAll(".screen");
+
+    function goToScreen(id) {
+      screens.forEach((s) => s.classList.remove("active"));
+      const target = document.getElementById(id);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.target === id);
+      });
+    }
+
+    function goToScreenFromNav(btn) {
+      const target = btn.dataset.target;
+      goToScreen(target);
+    }
+
+    // Rating stars
+    const stars = document.querySelectorAll(".star");
+    stars.forEach((star) => {
+      star.addEventListener("click", () => {
+        const value = parseInt(star.dataset.value, 10);
+        stars.forEach((s) => {
+          const v = parseInt(s.dataset.value, 10);
+          s.classList.toggle("selected", v <= value);
+        });
+      });
+    });
+
+    // Marketplace data (Perú / distritos de Lima)
+    const baseMarketplaceItems = [
+      {
+        emoji: "👟",
+        title: "Zapatillas Nike Air",
+        category: "Ropa y accesorios",
+        location: "Miraflores",
+        district: "Miraflores",
+        value: "220 VT",
+        distance: "2 km"
+      },
+      {
+        emoji: "🎧",
+        title: "Audífonos Bluetooth Xiaomi",
+        category: "Tecnología",
+        location: "San Juan de Lurigancho",
+        district: "San Juan de Lurigancho",
+        value: "60 VT",
+        distance: "4 km"
+      },
+      {
+        emoji: "🎒",
+        title: "Mochila universitaria Totto",
+        category: "Ropa y accesorios",
+        location: "La Molina",
+        district: "La Molina",
+        value: "90 VT",
+        distance: "1 km"
+      },
+      {
+        emoji: "🖱️",
+        title: "Mouse gamer RGB",
+        category: "Tecnología",
+        location: "Santiago de Surco",
+        district: "Surco",
+        value: "75 VT",
+        distance: "3 km"
+      },
+      {
+        emoji: "⌨️",
+        title: "Teclado mecánico Redragon",
+        category: "Tecnología",
+        location: "San Borja",
+        district: "San Borja",
+        value: "110 VT",
+        distance: "3 km"
+      },
+      {
+        emoji: "📚",
+        title: "Pack de libros de administración",
+        category: "Libros",
+        location: "Pueblo Libre",
+        district: "Pueblo Libre",
+        value: "45 VT",
+        distance: "5 km"
+      },
+      {
+        emoji: "🚲",
+        title: "Bicicleta urbana",
+        category: "Deportes y hobbies",
+        location: "San Miguel",
+        district: "San Miguel",
+        value: "260 VT",
+        distance: "6 km"
+      },
+      {
+        emoji: "🎮",
+        title: "Mando inalámbrico para PC",
+        category: "Tecnología",
+        location: "Comas",
+        district: "Comas",
+        value: "65 VT",
+        distance: "7 km"
+      },
+      {
+        emoji: "👕",
+        title: "Polos oversize streetwear",
+        category: "Ropa y accesorios",
+        location: "Los Olivos",
+        district: "Los Olivos",
+        value: "55 VT",
+        distance: "4 km"
+      }
+    ];
+
+    let marketplaceItems = [...baseMarketplaceItems]; // se irá extendiendo para scroll infinito simulado
+    const marketplaceContainer = document.getElementById("marketplace-results");
+    const marketplaceEmpty = document.getElementById("marketplace-empty");
+
+    function renderMarketplace(list) {
+      marketplaceContainer.innerHTML = "";
+
+      if (!list.length) {
+        marketplaceEmpty.style.display = "block";
+        return;
+      }
+
+      marketplaceEmpty.style.display = "none";
+
+      list.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "market-card";
+
+        const img = document.createElement("div");
+        img.className = "market-img";
+        img.textContent = item.emoji;
+
+        const info = document.createElement("div");
+        info.className = "market-info";
+
+        const title = document.createElement("div");
+        title.className = "market-title";
+        title.textContent = item.title;
+
+        const meta = document.createElement("div");
+        meta.className = "market-meta";
+        meta.innerHTML = `<span>${item.value} · ${item.location}</span><span>${item.distance}</span>`;
+
+        const tagRow = document.createElement("div");
+        tagRow.className = "market-tag-row";
+        const pill = document.createElement("span");
+        pill.className = "pill small";
+        pill.textContent = item.category;
+        tagRow.appendChild(pill);
+
+        info.appendChild(title);
+        info.appendChild(meta);
+        info.appendChild(tagRow);
+
+        card.appendChild(img);
+        card.appendChild(info);
+
+        // Al hacer clic en un producto → ir al chat
+        card.addEventListener("click", () => {
+          abrirChatPara(item);
+        });
+
+        marketplaceContainer.appendChild(card);
+      });
+    }
+
+    function filterMarketplace() {
+      const q = document
+        .getElementById("search-input")
+        .value.toLowerCase()
+        .trim();
+
+      if (!q) {
+        renderMarketplace(marketplaceItems);
+        return;
+      }
+
+      const filtered = marketplaceItems.filter((item) => {
+        const text =
+          (item.title + " " + item.category + " " + item.location + " " + item.district)
+            .toLowerCase();
+        return text.includes(q);
+      });
+
+      renderMarketplace(filtered);
+    }
+
+    // Scroll infinito simulado
+    const exploreScreen = document.getElementById("screen-explore");
+
+    exploreScreen.addEventListener("scroll", () => {
+      const { scrollTop, scrollHeight, clientHeight } = exploreScreen;
+      if (scrollTop + clientHeight >= scrollHeight - 50) {
+        // cerca del fondo → agregamos más items simulados
+        marketplaceItems = marketplaceItems.concat(baseMarketplaceItems);
+        filterMarketplace(); // respeta el filtro actual
+      }
+    });
+
+    // Chat: cargar info del producto seleccionado
+    function abrirChatPara(item) {
+      const meta = document.getElementById("chat-meta");
+      const subtitle = document.getElementById("chat-subtitle");
+      const b1 = document.getElementById("chat-bubble-1");
+      const b2 = document.getElementById("chat-bubble-2");
+
+      meta.textContent = `${item.title} · ${item.value} · ${item.location}`;
+      subtitle.textContent = `Coordina el trueque para "${item.title}" en ${item.location}.`;
+
+      b1.textContent = `Hola, vi tu publicación de "${item.title}". ¿Sigue disponible?`;
+      b2.textContent = `¡Hola! Sí, sigue disponible en ${item.location}. ¿En qué distrito estás?`;
+
+      goToScreen("screen-chat");
+    }
+
+    // Opciones de entrega (InDrive / Rappi / Presencial)
+    const deliveryOptions = document.getElementById("delivery-options");
+    deliveryOptions.addEventListener("click", (e) => {
+      const pill = e.target.closest(".delivery-pill");
+      if (!pill) return;
+      document
+        .querySelectorAll(".delivery-pill")
+        .forEach((p) => p.classList.remove("selected"));
+      pill.classList.add("selected");
+    });
+
+    // Inicializar marketplace
+    renderMarketplace(marketplaceItems);
+  </script>
+</body>
+</html>
